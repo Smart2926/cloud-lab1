@@ -39,7 +39,7 @@ locals {
       query = <<-KQL
         AGWAccessLogs
         | where TimeGenerated > ago(24h)
-        | where _ResourceId =~ "${azurerm_application_gateway.music.id}"
+        | where _ResourceId =~ "${azurerm_application_gateway.music_new.id}"
         | summarize RequestsPerMinute = toreal(count())
             by bin(TimeGenerated, 1m)
         | order by TimeGenerated asc
@@ -53,7 +53,7 @@ locals {
       query = <<-KQL
         AGWAccessLogs
         | where TimeGenerated > ago(24h)
-        | where _ResourceId =~ "${azurerm_application_gateway.music.id}"
+        | where _ResourceId =~ "${azurerm_application_gateway.music_new.id}"
         | summarize P95ms = round(percentile(TimeTaken * 1000.0, 95), 2)
             by bin(TimeGenerated, 1m)
         | order by TimeGenerated asc
@@ -67,7 +67,7 @@ locals {
       query = <<-KQL
         AGWAccessLogs
         | where TimeGenerated > ago(24h)
-        | where _ResourceId =~ "${azurerm_application_gateway.music.id}"
+        | where _ResourceId =~ "${azurerm_application_gateway.music_new.id}"
         | summarize Errors5xx = toreal(
             countif(toint(HttpStatus) between (500 .. 599))
           ) by bin(TimeGenerated, 1m)

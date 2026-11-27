@@ -1,6 +1,6 @@
 resource "azurerm_monitor_diagnostic_setting" "gateway" {
   name                       = "diag-music-gateway"
-  target_resource_id         = azurerm_application_gateway.music.id
+  target_resource_id         = azurerm_application_gateway.music_new.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.music.id
 
   log_analytics_destination_type = "Dedicated"
@@ -39,7 +39,7 @@ resource "azurerm_monitor_metric_alert" "gateway_errors" {
   resource_group_name = azurerm_resource_group.lab.name
 
   scopes = [
-    azurerm_application_gateway.music.id
+    azurerm_application_gateway.music_new.id
   ]
 
   description = "Alert when Application Gateway detects failed requests"
@@ -75,7 +75,7 @@ locals {
       query = <<-KQL
         AGWAccessLogs
         | where TimeGenerated > ago(24h)
-        | where _ResourceId =~ "${azurerm_application_gateway.music.id}"
+        | where _ResourceId =~ "${azurerm_application_gateway.music_new.id}"
         | summarize Requests=count()
             by bin(TimeGenerated, 5m)
         | order by TimeGenerated asc
@@ -88,7 +88,7 @@ locals {
       query = <<-KQL
         AGWAccessLogs
         | where TimeGenerated > ago(24h)
-        | where _ResourceId =~ "${azurerm_application_gateway.music.id}"
+        | where _ResourceId =~ "${azurerm_application_gateway.music_new.id}"
         | summarize Errors5xx=countif(
             toint(HttpStatus) between (500 .. 599)
           ) by bin(TimeGenerated, 5m)
@@ -103,7 +103,7 @@ locals {
       query = <<-KQL
         AGWAccessLogs
         | where TimeGenerated > ago(24h)
-        | where _ResourceId =~ "${azurerm_application_gateway.music.id}"
+        | where _ResourceId =~ "${azurerm_application_gateway.music_new.id}"
         | summarize Latency_ms=round(
             avg(TimeTaken) * 1000.0, 2
           ) by bin(TimeGenerated, 5m)

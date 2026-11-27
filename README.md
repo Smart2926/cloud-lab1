@@ -12,11 +12,11 @@
 
 ## Публічна адреса
 
-- **API:** http://20.100.173.25/
-- **Swagger UI:** http://20.100.173.25/docs
-- **OpenAPI:** http://20.100.173.25/openapi.json
-- **Health Check:** http://20.100.173.25/health
-- **Статистика кешу:** http://20.100.173.25/cache/stats
+- **API:** http://20.215.67.243/
+- **Swagger UI:** http://20.215.67.243/docs
+- **OpenAPI:** http://20.215.67.243/openapi.json
+- **Health Check:** http://20.215.67.243/health
+- **Статистика кешу:** http://20.215.67.243/cache/stats
 
 ## Основні можливості
 
