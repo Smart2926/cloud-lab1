@@ -1,0 +1,42 @@
+{
+  "url": "http://localhost:8000/measurements",
+  "duration_seconds": 300,
+  "sensors": [
+    {
+      "sensor_id": "temp-01",
+      "sensor_type": "temperature",
+      "unit": "C",
+      "interval_ms": 100,
+      "min": 15,
+      "max": 35,
+      "lat": 49.84,
+      "lon": 24.03
+    },
+    {
+      "sensor_id": "hum-01",
+      "sensor_type": "humidity",
+      "unit": "%",
+      "interval_ms": 80,
+      "min": 30,
+      "max": 90,
+      "lat": 49.84,
+      "lon": 24.03
+    },
+    {
+      "sensor_id": "light-01",
+      "sensor_type": "light",
+      "unit": "lx",
+      "interval_ms": 60,
+      "min": 100,
+      "max": 1000,
+      "lat": 49.84,
+      "lon": 24.03
+    }
+  ],
+  "camera": {
+    "sensor_id": "camera-01",
+    "interval_seconds": 20,
+    "lat": 49.84,
+    "lon": 24.03
+  }
+}

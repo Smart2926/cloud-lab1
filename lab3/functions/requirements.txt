@@ -1,0 +1,4 @@
+azure-functions
+psycopg[binary,pool]
+azure-cosmos
+azure-storage-blob
